@@ -90,6 +90,8 @@ export const piProfileSections: ProfileSection[] = [
         { period: "2026", text: "ACM International Conference on Information and Knowledge Management (CIKM)" },
         { period: "2026", text: "IEEE International Conference on Data Mining (ICDM)" },
         { period: "2026", text: "ACM AI Summit" },
+        { period: "2026", text: "Korean DataBase Conference (KDBC)" },
+        { period: "2027", text: "KDD Datasets & Benchmarks Track" },
         { period: "2027", text: "International Conference on Learning Representations (ICLR)" },
       ] },
       { heading: "Journal Reviewer", entries: [
