@@ -50,7 +50,7 @@ export const piProfileSections: ProfileSection[] = [
   {
     title: "Talks",
     groups: [{ entries: [
-      { period: "2026", text: "‘LLMs Can Rank, But What Should They See? Completing, Compressing, and Personalizing Context’, 강연, UNIST" },
+      { period: "2026", text: "‘LLMs Can Rank, But What Should They See? Completing, Compressing, and Personalizing Context’, 초청 강연, UNIST" },
       { period: "2026", text: "‘Hierarchical Knowledge Indexing for Scientific AI’, 초청 강연, Samsung SAIT" },
       { period: "2026", text: "‘지식 구조화 기반 학술 논문 검색’, 데이터 인텔리전스 워크샵" },
       { period: "2026", text: "‘지식 구조화 기반 학술 논문 검색’, 컴퓨터공학과/인공지능학과 세미나, POSTECH" },
