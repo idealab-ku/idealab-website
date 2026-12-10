@@ -105,6 +105,7 @@ export interface Course {
 
 export interface LabLifeEvent {
   id: string;
+  year: number;
   title: string;
   image: string;
   cropTop?: boolean;

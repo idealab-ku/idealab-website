@@ -280,19 +280,24 @@ test("keeps event captions matched to the verified local photographs", async () 
   const response = await render("/events");
   const html = await response.text();
   const expectedPairs = [
+    ["2026-11-cikm-profiling-poster.jpg", "CIKM 2026 · 2026.11"],
+    ["2026-11-cikm-multibehavior-presentation.jpg", "CIKM 2026 · 2026.11"],
+    ["2026-11-cikm-scord-presentation.jpg", "CIKM 2026 · 2026.11"],
+    ["2026-12-naver-invited-talk-sanggyu-han.jpg", "Invited talk by a NAVER tech leader (Sanggyu Han)"],
     ["2026-08-joint-workshop.jpg", "Joint workshop · 2026.08"],
     ["2026-sigir-conference.jpg", "SIGIR 2026"],
     ["2026-dasfaa-photo-booth.jpg", "DASFAA 2026"],
     ["2026-04-itrc-exhibition.jpg", "ITRC Talent Development Exhibition"],
     ["2026-03-group-dinner.jpg", "Group dinner"],
     ["2026-02-joint-workshop.jpg", "Joint workshop"],
-    ["2025-12-naver-invited-talk.jpg", "Invited talk at NAVER"],
+    ["2025-12-naver-invited-talk.jpg", "Invited talk by a NAVER tech leader (Keunchan Park)"],
     ["2025-cikm-tutorial.jpg", "CIKM 2025 · Tutorial"],
     ["2025-cikm-dinner.jpg", "CIKM 2025"],
   ];
 
   for (const [image, title] of expectedPairs) {
-    assert.match(html, new RegExp(`${image}[^<]*[^]*?${title}`), `${image} should render with ${title}`);
+    const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(html, new RegExp(`${image}[^<]*[^]*?${escapedTitle}`), `${image} should render with ${title}`);
   }
 
   assert.match(html, /DASFAA 2026/);
@@ -302,6 +307,8 @@ test("keeps event captions matched to the verified local photographs", async () 
   assert.match(html, new RegExp(`${escapedPath("/events/joint-workshop")}#workshop-2026-08`));
   assert.match(html, /Tutorials &amp; Workshops/);
   assert.match(html, />Gallery</);
+  assert.ok(html.indexOf(">Gallery<") < html.indexOf("Tutorials &amp; Workshops"), "Gallery should appear before tutorials and workshops");
+  assert.ok(html.indexOf('class="gallery-year-heading">2026') < html.indexOf('class="gallery-year-heading">2025'), "Gallery years should be newest first");
   assert.match(html, /DASFAA 2026 Tutorial[^]*?2026-04-27[^]*?Continual Recommender Systems: A Focus on LLMs and Evolving Trends/);
   assert.match(html, new RegExp(escapedPath("/media/publications/2026/2026-dasfaa-tutorial.png")));
   assert.match(html, new RegExp(escapedPath("/media/publications/2025/2025-cikm-tutorial.png")));

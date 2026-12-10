@@ -244,6 +244,8 @@ nav a:hover{color:var(--teal-dark);border-color:var(--teal)}
 .tutorial-references li{display:list-item;padding:0 0 12px 6px;color:var(--muted);font-size:16px;line-height:1.65}
 .tutorial-references li::marker{color:var(--teal-dark);font-weight:700}
 .event-gallery-section{padding-bottom:76px}
+.gallery-year+.gallery-year{margin-top:42px}
+.gallery-year-heading{margin:0 0 20px;color:var(--teal-dark);font-size:19px;line-height:1.4;font-weight:700}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 20px}
 .gallery figure{margin:0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px}
