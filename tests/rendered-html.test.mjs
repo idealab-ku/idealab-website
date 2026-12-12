@@ -130,6 +130,7 @@ assert.match(peopleHtml, /Ph\.D\. @ UIUC/);
   assert.match(piHtml, /겸임 교수, 인공지능학과, 고려대학교/);
   assert.match(piHtml, /인공지능 \(2025S, 2026S\)/);
   assert.match(piHtml, /AI Star Fellowship \(AI최고급신진연구자지원\)/);
+  assert.match(piHtml, /초청 강연, KJDB(?:<!-- -->)? <a href="https:\/\/kjdb2026\.github\.io\/program\.html">\(link\)<\/a>/);
   assert.match(piHtml, /Scientific AI를 위한 과학 도메인 특화 계층적 Knowledge Graph 기반 RAG 기술 · Samsung Electronics · 책임/);
   assert.doesNotMatch(piHtml, /기계학습 기반 의사결정 지원/);
   assert.match(piHtml, /<span>2026–2029<\/span><p>비공개 저자원 환경/);
@@ -199,7 +200,7 @@ test("restores the complete news archive and related links", async () => {
   const html = await response.text();
   assert.equal((html.match(/<article/g) ?? []).length, 49);
   assert.match(html, /KJDB 2026/);
-  assert.match(html, /href="https:\/\/kjdb2026\.github\.io\/program\.html"[^>]*>Program<\/a>/);
+  assert.match(html, /href="https:\/\/kjdb2026\.github\.io\/program\.html"[^>]*>link<\/a>/);
   assert.match(html, /LLMs Can Rank, But What Should They See\? Completing, Compressing, and Personalizing Context/);
   assert.match(html, /class="news-type">Media/);
   assert.match(html, /Our profile-aware RAG research for university academic advising was featured in the media(?:<!-- -->)?: <a class="news-inline-link" href="https:\/\/news\.naver\.com\/article\/277\/0005845629\?sid=102">link<\/a>/);

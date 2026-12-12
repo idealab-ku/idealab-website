@@ -61,7 +61,7 @@ export default function Pi() {
             {group.heading && <h3>{group.heading}</h3>}
             <ul>{group.entries.map((entry) => <li className={entry.period ? undefined : "profile-entry-full"} key={`${entry.period ?? ""}-${entry.text}`}>
               {entry.period && <span>{entry.period}</span>}
-              {entry.href ? <a href={sitePath(entry.href)}>{entry.text} <span aria-hidden="true">→</span></a> : <p>{entry.text}</p>}
+              {entry.href ? (entry.linkLabel ? <p>{entry.text} <a href={sitePath(entry.href)}>{entry.linkLabel}</a></p> : <a href={sitePath(entry.href)}>{entry.text} <span aria-hidden="true">→</span></a>) : <p>{entry.text}</p>}
             </li>)}</ul>
           </section>)}
         </article>)}

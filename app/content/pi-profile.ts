@@ -4,6 +4,7 @@ export interface ProfileEntry {
   period?: string;
   text: string;
   href?: string;
+  linkLabel?: string;
 }
 
 export interface ProfileSection {
@@ -50,7 +51,7 @@ export const piProfileSections: ProfileSection[] = [
   {
     title: "Talks",
     groups: [{ entries: [
-      { period: "2026", text: "‘LLMs Can Rank, But What Should They See? Completing, Compressing, and Personalizing Context’, 초청 강연, KJDB", href: "https://kjdb2026.github.io/program.html" },
+      { period: "2026", text: "‘LLMs Can Rank, But What Should They See? Completing, Compressing, and Personalizing Context’, 초청 강연, KJDB", href: "https://kjdb2026.github.io/program.html", linkLabel: "(link)" },
       { period: "2026", text: "‘LLMs Can Rank, But What Should They See? Completing, Compressing, and Personalizing Context’, 초청 강연, UNIST" },
       { period: "2026", text: "‘Hierarchical Knowledge Indexing for Scientific AI’, 초청 강연, Samsung SAIT" },
       { period: "2026", text: "‘지식 구조화 기반 학술 논문 검색’, 데이터 인텔리전스 워크샵" },
