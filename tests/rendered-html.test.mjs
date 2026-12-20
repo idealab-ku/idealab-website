@@ -124,6 +124,7 @@ assert.match(peopleHtml, /Ph\.D\. @ UIUC/);
   assert.match(piHtml, /Professional Services/);
   assert.match(piHtml, /Area Chair \/ Senior Program Committee/);
   assert.match(piHtml, /Program Committee \/ Reviewer/);
+  assert.doesNotMatch(piHtml, /KDD Datasets &amp; Benchmarks Track/);
   assert.match(piHtml, /Journal Reviewer/);
   assert.match(piHtml, /Tutorial Organizer, DASFAA/);
   assert.match(piHtml, /Neural Computing and Applications/);
@@ -198,6 +199,7 @@ assert.match(publicationsHtml, /https:\/\/arxiv\.org\/pdf\/2609\.32671/);
 test("restores the complete news archive and related links", async () => {
   const response = await render("/news");
   const html = await response.text();
+  assert.doesNotMatch(html, /KDD Datasets &amp; Benchmarks Track/);
   assert.equal((html.match(/<article/g) ?? []).length, 49);
   assert.match(html, /KJDB 2026/);
   assert.match(html, /href="https:\/\/kjdb2026\.github\.io\/program\.html"[^>]*>link<\/a>/);
