@@ -127,7 +127,7 @@ nav a:hover{color:var(--teal-dark);border-color:var(--teal)}
 .convergence-card p{margin:15px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
 .convergence-block{border-bottom:0;padding-bottom:76px}
 .alumni-group-heading{margin:32px 0 0;color:var(--navy);font-size:19px;line-height:1.4}
-.alumni-grid + .alumni-group-heading{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.alumni-group-heading ~ .alumni-group-heading{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .alumni-grid,.alumni-convergence-grid{margin-top:24px}
 .alumni-convergence-grid h4{white-space:nowrap}
 .alumni-convergence-grid ul{margin:15px 0 0;padding-left:1.2em;list-style:disc outside;color:var(--muted);font-size:15px;line-height:1.65}
