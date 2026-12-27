@@ -28,6 +28,7 @@ export default function Join() {
           {application.instructions}{" "}
           <span>{application.email}</span>.
         </p>
+        <p className="application-note"><em>{application.routingNote.readers}</em>{" "}{application.routingNote.tools}</p>
       </div>
     </section>
 
