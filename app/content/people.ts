@@ -117,6 +117,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
     id: "sewon-sim",
     name: "심세원",
     status: "current",
+    organization: "풀무원",
     topic: "Text-to-SQL 성능 향상을 위한 계층형 동적 DB 탐색 기법",
     order: 8,
   },

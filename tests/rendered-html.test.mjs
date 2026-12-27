@@ -122,6 +122,7 @@ for (const name of ["권순률", "서정범", "이람"]) {
   assert.doesNotMatch(currentConvergenceHtml, new RegExp(name), `${name} is not current`);
   assert.match(convergenceAlumniHtml, new RegExp(name), `${name} is an alumnus`);
 }
+assert.ok(currentConvergenceHtml.includes("<h3>심세원</h3><span>풀무원</span>"));
 assert.match(currentConvergenceHtml, /Text-to-SQL 성능 향상을 위한 계층형 동적 DB 탐색 기법/);
 assert.match(peopleHtml, /SNOW/);
 assert.match(
