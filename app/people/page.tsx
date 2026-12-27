@@ -2,6 +2,13 @@ import { PageHero, SiteFrame } from "../components";
 import { alumni, convergenceAlumni, currentConvergenceStudents, currentInterns, currentStudents, industryResearchers, principalInvestigator } from "../content/people";
 import { sitePath } from "../site-path";
 import { pageMetadata } from "../seo";
+import { Fragment } from "react";
+
+const alumniGroups = new Map<string, typeof alumni>();
+for (const person of alumni) {
+  const group = person.role === "Visiting Scholar" ? "Visiting Scholars" : person.degree || person.role;
+  alumniGroups.set(group, [...(alumniGroups.get(group) ?? []), person]);
+}
 
 export const metadata = pageMetadata({ title: "People", description: "Meet the faculty, students, industry researchers, undergraduate researchers, and alumni of IDEA Lab at Korea University.", path: "/people" });
 
@@ -73,21 +80,26 @@ export default function People() {
     </section>
     <section className="people-block shell alumni-block">
       <div className="block-heading"><h2>Alumni</h2><span>{alumni.length + convergenceAlumni.length} members</span></div>
-      <div className="member-grid alumni-grid">{alumni.map((person) => <article className="member-card" key={person.id}>
+      {Array.from(alumniGroups, ([group, members]) => <Fragment key={group}>
+      <h3 className="alumni-group-heading">{group}</h3>
+      <div className="member-grid alumni-grid">{members.map((person) => <article className="member-card" key={person.id}>
         <img src={sitePath(person.image)} alt={person.name} />
         <div className="member-card-copy">
           <h3 className="member-name">{person.name}{person.website && <a className="member-website-arrow" href={person.website} target="_blank" rel="noreferrer" aria-label={`${person.name} website`}>↗︎</a>}</h3>
-          <p className="role">{person.role}</p>
-          {person.degree && <p>{person.degree}</p>}
+          {person.degree && person.degree !== group && <p>{person.degree}</p>}
         </div>
       </article>)}</div>
-      <h3 className="alumni-convergence-heading">SW·AI융합대학원</h3>
+      </Fragment>)}
+      <h3 className="alumni-group-heading">SW·AI융합대학원</h3>
       <div className="convergence-grid alumni-convergence-grid">{convergenceAlumni.map((person) => <article className="convergence-card" key={person.id}>
         <div className="convergence-card-heading">
           <h4>{person.name}</h4>
-          {person.organization && <span>{person.organization}</span>}
+          <span>{person.graduationYear && <><time>{person.graduationYear}</time>. </>}M.S.</span>
         </div>
-        <p>{person.topic}</p>
+        <ul>
+          {person.organization && <li>{person.organization}</li>}
+          <li>{person.topic}</li>
+        </ul>
       </article>)}</div>
     </section>
   </SiteFrame>;

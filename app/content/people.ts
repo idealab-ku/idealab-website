@@ -57,6 +57,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "soonryul-kwon",
     name: "권순률",
+    graduationYear: 2027,
     status: "alumni",
     organization: "NAVER",
     topic: "SLM-LLM 기반 스키마 매칭을 활용한 데이터 자산 가격 예측 및 가치 평가 연구",
@@ -65,6 +66,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "jeongbeom-seo",
     name: "서정범",
+    graduationYear: 2027,
     status: "alumni",
     organization: "CJ 4dplex",
     topic: "유튜브 트레일러 반응 기반 북미 오프닝 주말 박스오피스 예측",
@@ -81,6 +83,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "ram-lee",
     name: "이람",
+    graduationYear: 2027,
     status: "alumni",
     organization: "Hyundai Autoever",
     topic: "공간 POI 정보를 활용한 전기차 충전 패턴 예측",

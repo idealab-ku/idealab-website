@@ -110,7 +110,10 @@ for (const name of ["권순률", "서정범", "민채정", "이람", "김병준"
 }
 const peopleMarkup = peopleHtml.split('</main>')[0];
 const currentConvergenceHtml = peopleMarkup.split('SW·AI융합대학원 지도 학생')[1].split('Alumni')[0];
-const convergenceAlumniHtml = peopleMarkup.split('alumni-convergence-heading')[1];
+const convergenceAlumniHtml = peopleMarkup.split('>SW·AI융합대학원</h3>')[1];
+assert.match(peopleMarkup, /Visiting Scholars[^]*Gyuseok Lee[^]*>SW·AI융합대학원</);
+assert.equal((convergenceAlumniHtml.replaceAll('<!-- -->', '').match(/<time>2027<\/time>\. M\.S\.<\/span>/g) ?? []).length, 3);
+assert.equal((convergenceAlumniHtml.match(/<ul><li>[^<]+<\/li><li>[^<]+<\/li><\/ul>/g) ?? []).length, 3);
 for (const name of ["민채정", "김병준", "조강훈", "김동혁", "심세원"]) {
   assert.match(currentConvergenceHtml, new RegExp(name), `${name} is current`);
   assert.doesNotMatch(convergenceAlumniHtml, new RegExp(name), `${name} is not an alumnus`);

@@ -22,6 +22,7 @@ export interface ConvergenceStudent {
   name: string;
   status: PersonStatus;
   organization?: string;
+  graduationYear?: number;
   topic: string;
   order: number;
 }
