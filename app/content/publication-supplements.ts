@@ -24,6 +24,7 @@ export interface DomesticPublication {
 }
 
 export const domesticPublications: DomesticPublication[] = [
+  { year: 2026, title: "Text-to-SQL 성능 향상을 위한 DB 탐색 기반 힌트 생성 기법", venue: "KSC 2026 (한국소프트웨어종합학술대회)", authors: "심세원, 강성구" },
   { year: 2026, title: "SLM-LLM 기반 스키마 매칭 및 설명가능 인공지능을 활용한 데이터 자산 가격 예측 및 가치평가 연구", venue: "KCC 2026 (한국정보과학회 컴퓨터종합학술대회)", authors: "권순률, 강성구" },
   { year: 2026, title: "유튜브 트레일러 댓글 임베딩과 Multi-View Feature Selection을 활용한 북미 개봉 첫 주말 박스오피스 예측", venue: "KCC 2026 (한국정보과학회 컴퓨터종합학술대회)", authors: "서정범, 강성구" },
   { year: 2026, title: "운전자의 충전 행태 및 상권 맥락 정보를 결합한 전기차 충전소 추천 모델 연구", venue: "KCC 2026 (한국정보과학회 컴퓨터종합학술대회)", authors: "이람, 강성구" },

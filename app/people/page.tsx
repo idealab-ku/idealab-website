@@ -1,5 +1,5 @@
 import { PageHero, SiteFrame } from "../components";
-import { alumni, convergenceStudents, currentInterns, currentStudents, industryResearchers, principalInvestigator } from "../content/people";
+import { alumni, convergenceAlumni, currentConvergenceStudents, currentInterns, currentStudents, industryResearchers, principalInvestigator } from "../content/people";
 import { sitePath } from "../site-path";
 import { pageMetadata } from "../seo";
 
@@ -62,17 +62,17 @@ export default function People() {
       </article>)}</div>
     </section>
     <section className="people-block shell convergence-block">
-      <div className="block-heading"><h2>SW·AI융합대학원 지도 학생</h2><span>{convergenceStudents.length} students</span></div>
-      <div className="convergence-grid">{convergenceStudents.map((person) => <article className="convergence-card" key={person.id}>
+      <div className="block-heading"><h2>SW·AI융합대학원 지도 학생</h2><span>{currentConvergenceStudents.length} students</span></div>
+      <div className="convergence-grid">{currentConvergenceStudents.map((person) => <article className="convergence-card" key={person.id}>
         <div className="convergence-card-heading">
           <h3>{person.name}</h3>
-          <span>{person.organization}</span>
+          {person.organization && <span>{person.organization}</span>}
         </div>
         <p>{person.topic}</p>
       </article>)}</div>
     </section>
     <section className="people-block shell alumni-block">
-      <div className="block-heading"><h2>Alumni</h2><span>{alumni.length} member</span></div>
+      <div className="block-heading"><h2>Alumni</h2><span>{alumni.length + convergenceAlumni.length} members</span></div>
       <div className="member-grid alumni-grid">{alumni.map((person) => <article className="member-card" key={person.id}>
         <img src={sitePath(person.image)} alt={person.name} />
         <div className="member-card-copy">
@@ -80,6 +80,14 @@ export default function People() {
           <p className="role">{person.role}</p>
           {person.degree && <p>{person.degree}</p>}
         </div>
+      </article>)}</div>
+      <h3 className="alumni-convergence-heading">SW·AI융합대학원</h3>
+      <div className="convergence-grid alumni-convergence-grid">{convergenceAlumni.map((person) => <article className="convergence-card" key={person.id}>
+        <div className="convergence-card-heading">
+          <h4>{person.name}</h4>
+          {person.organization && <span>{person.organization}</span>}
+        </div>
+        <p>{person.topic}</p>
       </article>)}</div>
     </section>
   </SiteFrame>;

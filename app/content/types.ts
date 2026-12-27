@@ -20,7 +20,8 @@ export interface Person {
 export interface ConvergenceStudent {
   id: string;
   name: string;
-  organization: string;
+  status: PersonStatus;
+  organization?: string;
   topic: string;
   order: number;
 }

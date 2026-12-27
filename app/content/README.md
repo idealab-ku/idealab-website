@@ -3,7 +3,7 @@
 The public pages render from the typed modules in this directory.
 
 - `site.ts`: maintain the site name, official domain, primary contact, university link, and main navigation in one place.
-- `people.ts`: add a lab member with a unique, stable `id`. Set `status` to `alumni` when they leave; do not delete their historical record. Add separately advised SW·AI convergence students to `convergenceStudents` with their organization and thesis topic.
+- `people.ts`: add a lab member with a unique, stable `id`. Set `status` to `alumni` when they leave; do not delete their historical record. Add separately advised SW·AI convergence students to `convergenceStudents` with their thesis topic and organization when known. Their `status` places current advisees in the SW·AI section and graduates under the separate SW·AI heading within Alumni.
 - `news.ts`: add a news item with its year and display `order`. Paper acceptance items must use the `paper()` helper and publication ID, which automatically reuses the verified publication thumbnail. For other news, `image` is optional and must be omitted when no directly related public image exists.
 - `publications.ts`: add a publication with an explicit year, order, full venue name, authors, thumbnail, and topic tags. `link` is the paper/PDF destination; use `page` only for a separate project or tutorial page. Put awards, rankings, and other distinctions in `recognition`. Year sections are generated from `publicationGroups`.
 - `publication-supplements.ts`: maintain Preprints, Patents, and Domestic Conference records.

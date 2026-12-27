@@ -86,7 +86,7 @@ export const piProfileSections: ProfileSection[] = [
         { period: "2023 – 2026", text: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)" },
         { period: "2024 – 2025", text: "ACM International World-Wide Web Conference (WWW)" },
         { period: "2024 – 2026", text: "AAAI Conference on Artificial Intelligence (AAAI)" },
-        { period: "2025 – 2026", text: "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)" },
+        { period: "2025 – 2027", text: "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)" },
         { period: "2024", text: "SIAM Conference on Data Mining (SDM)" },
         { period: "2026", text: "Computer Vision and Pattern Recognition (CVPR)" },
         { period: "2026", text: "Advances in Neural Information Processing Systems (NeurIPS)" },

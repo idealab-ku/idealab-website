@@ -57,6 +57,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "soonryul-kwon",
     name: "권순률",
+    status: "alumni",
     organization: "NAVER",
     topic: "SLM-LLM 기반 스키마 매칭을 활용한 데이터 자산 가격 예측 및 가치 평가 연구",
     order: 1,
@@ -64,6 +65,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "jeongbeom-seo",
     name: "서정범",
+    status: "alumni",
     organization: "CJ 4dplex",
     topic: "유튜브 트레일러 반응 기반 북미 오프닝 주말 박스오피스 예측",
     order: 2,
@@ -71,6 +73,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "chaejeong-min",
     name: "민채정",
+    status: "current",
     organization: "우리은행",
     topic: "Temporal 특성의 질의응답 성능 향상을 위한 Graph RAG기반 프레임워크 제안 연구",
     order: 3,
@@ -78,6 +81,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "ram-lee",
     name: "이람",
+    status: "alumni",
     organization: "Hyundai Autoever",
     topic: "공간 POI 정보를 활용한 전기차 충전 패턴 예측",
     order: 4,
@@ -85,6 +89,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "byeongjun-kim",
     name: "김병준",
+    status: "current",
     organization: "JeJeSoft",
     topic: "LLM 에이전트에 대한 개입의 반사실적 가치 추정 및 학습 프레임워크",
     order: 5,
@@ -92,6 +97,7 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "kanghun-jo",
     name: "조강훈",
+    status: "current",
     organization: "LINE",
     topic: "실시간 추천 SLO 충족을 위한 저지연 Generative Recommendation 프레임워크 연구",
     order: 6,
@@ -99,10 +105,21 @@ export const convergenceStudents: ConvergenceStudent[] = [
   {
     id: "donghyeok-kim",
     name: "김동혁",
+    status: "current",
     organization: "SNOW",
     topic: "Multi-negative Softmax와 Popularity Adjustment를 결합한 Long-tail 순차 추천",
     order: 7,
   },
-].sort((a, b) => a.order - b.order);
+  {
+    id: "sewon-sim",
+    name: "심세원",
+    status: "current",
+    topic: "Text-to-SQL 성능 향상을 위한 계층형 동적 DB 탐색 기법",
+    order: 8,
+  },
+];
 
 assertUniqueIds("convergence students", convergenceStudents);
+
+export const currentConvergenceStudents = convergenceStudents.filter((person) => person.status === "current");
+export const convergenceAlumni = convergenceStudents.filter((person) => person.status === "alumni");

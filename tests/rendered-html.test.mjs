@@ -105,9 +105,21 @@ test("keeps required people and publication records visible", async () => {
   assert.match(peopleHtml, /Ph\.D\. \(NAVER\)/);
   assert.doesNotMatch(peopleHtml, />Website ↗</);
   assert.match(peopleHtml, /Google Scholar <span class="link-arrow" aria-hidden="true">↗︎<\/span>/);
-for (const name of ["권순률", "서정범", "민채정", "이람", "김병준", "조강훈", "김동혁"]) {
+for (const name of ["권순률", "서정범", "민채정", "이람", "김병준", "조강훈", "김동혁", "심세원"]) {
   assert.match(peopleHtml, new RegExp(name), name);
 }
+const peopleMarkup = peopleHtml.split('</main>')[0];
+const currentConvergenceHtml = peopleMarkup.split('SW·AI융합대학원 지도 학생')[1].split('Alumni')[0];
+const convergenceAlumniHtml = peopleMarkup.split('alumni-convergence-heading')[1];
+for (const name of ["민채정", "김병준", "조강훈", "김동혁", "심세원"]) {
+  assert.match(currentConvergenceHtml, new RegExp(name), `${name} is current`);
+  assert.doesNotMatch(convergenceAlumniHtml, new RegExp(name), `${name} is not an alumnus`);
+}
+for (const name of ["권순률", "서정범", "이람"]) {
+  assert.doesNotMatch(currentConvergenceHtml, new RegExp(name), `${name} is not current`);
+  assert.match(convergenceAlumniHtml, new RegExp(name), `${name} is an alumnus`);
+}
+assert.match(currentConvergenceHtml, /Text-to-SQL 성능 향상을 위한 계층형 동적 DB 탐색 기법/);
 assert.match(peopleHtml, /SNOW/);
 assert.match(
   peopleHtml,
@@ -124,6 +136,8 @@ assert.match(peopleHtml, /Ph\.D\. @ UIUC/);
   assert.match(piHtml, /Professional Services/);
   assert.match(piHtml, /Area Chair \/ Senior Program Committee/);
   assert.match(piHtml, /Program Committee \/ Reviewer/);
+  assert.doesNotMatch(piHtml, /SIGIR Full Research Paper Track/);
+  assert.match(piHtml, /ACM SIGIR Conference/);
   assert.doesNotMatch(piHtml, /KDD Datasets &amp; Benchmarks Track/);
   assert.match(piHtml, /Journal Reviewer/);
   assert.match(piHtml, /Tutorial Organizer, DASFAA/);
@@ -189,7 +203,10 @@ assert.match(publicationsHtml, /https:\/\/arxiv\.org\/pdf\/2609\.32671/);
 
   const domesticResponse = await render("/publication/domestic-conference");
   const domesticHtml = await domesticResponse.text();
-  assert.equal((domesticHtml.match(/<article/g) ?? []).length, 4);
+  assert.equal((domesticHtml.match(/<article/g) ?? []).length, 5);
+  assert.match(domesticHtml, /Text-to-SQL 성능 향상을 위한 DB 탐색 기반 힌트 생성 기법/);
+  assert.match(domesticHtml, /<span>KSC 2026 \(한국소프트웨어종합학술대회\)<\/span>/);
+  assert.match(domesticHtml, /심세원, 강성구/);
   assert.match(domesticHtml, /효과적인 협업 필터링을 위한 신뢰 네트워크 밀도 강화 방안/);
   assert.match(domesticHtml, /강성구, 왕재민, 이연창, 김상욱/);
   assert.match(domesticHtml, /KDBC 2017[^]*?Best Paper Award/);
@@ -199,6 +216,7 @@ assert.match(publicationsHtml, /https:\/\/arxiv\.org\/pdf\/2609\.32671/);
 test("restores the complete news archive and related links", async () => {
   const response = await render("/news");
   const html = await response.text();
+  assert.match(html, /Program Committee member for SIGIR and ICLR/);
   assert.doesNotMatch(html, /KDD Datasets &amp; Benchmarks Track/);
   assert.equal((html.match(/<article/g) ?? []).length, 49);
   assert.match(html, /KJDB 2026/);
