@@ -30,13 +30,13 @@ export const faqItems: FaqItem[] = [
     id: "background",
     question: "Do I need to have any qualifications to join your research group?",
     content: [
-      { type: "paragraph", text: "To begin full-scale research upon admission, a basic understanding of machine learning is essential. In particular, applicants are expected to have:" },
+      { type: "paragraph", text: "To begin full-scale research upon admission, applicants are expected to have:" },
       { type: "list", items: [
-        "Sufficient English proficiency to read and understand research papers",
-        "Strong mathematical foundations to analyze and compare existing methods",
-        "Solid programming skills to interpret and modify publicly available code.",
+        { label: "Sufficient English proficiency", text: " to read and understand research papers" },
+        { label: "Strong mathematical foundations", text: " to analyze and compare existing methods" },
+        { label: "Solid programming skills", text: " to interpret and modify publicly available code." },
       ] },
-      { type: "paragraph", text: "While relevant research experience is beneficial, most importantly, we value a strong passion for growth as a researcher. Although no one is expected to be perfect in all areas from the start, these fundamentals require time and steady effort to build. Therefore, gaining prior experience through relevant courses or online classes will help you develop research skills more effectively." },
+      { type: "paragraph", text: "Most importantly, we value a strong passion for growth as a researcher. Although no one is expected to be perfect in all areas from the start, these fundamentals require time and steady effort to build. Therefore, gaining prior experience through relevant courses will help you develop research skills more effectively." },
       { type: "paragraph", text: "If you are simply seeking to obtain a graduate degree, no matter how strong your academic background or GPA may be, we are respectfully not interested in working with you." },
       { type: "paragraph", text: "We strongly recommend individuals who are interested in joining our research group to complete an internship with us before applying for a graduate research position. This will give you the opportunity to learn more about our research and determine if it is the right fit for you." },
     ],
@@ -53,9 +53,9 @@ export const faqItems: FaqItem[] = [
     content: [
       { type: "paragraph", text: "Yes, undergraduate students are welcome to join our research group as interns." },
       { type: "list", items: [
-        "Eligibility: Internships are intended for students who wish to join our research group and conduct research with us. We recommend joining in your third or fourth year. Most of our current members joined between the summer and winter breaks of their third year.",
-        "Preparation: We encourage you to study the “Study materials” linked above before starting. A foundation in machine learning and deep learning will help you begin research right away. You do not need to master everything, but advance preparation will help.",
-        "How to apply: Please email your academic transcript and intended graduate enrollment date (year and semester). Internships begin during the summer and winter breaks and typically last for the break period, with extensions by mutual agreement. Applications may close early depending on the number of applicants.",
+        { label: "Eligibility", text: ": Internships are intended for students who wish to join our research group and conduct research with us. We recommend joining in your third or fourth year. Most of our current members joined between the summer and winter breaks of their third year." },
+        { label: "Preparation", text: ": We encourage you to study the “Study materials” linked above before starting. A foundation in machine learning and deep learning will help you begin research right away. You do not need to master everything, but advance preparation will help." },
+        { label: "How to apply", text: ": Please email your academic transcript and intended graduate enrollment date (year and semester). Internships begin during the summer and winter breaks and typically last for the break period, with extensions by mutual agreement. Applications may close early depending on the number of applicants." },
       ] },
     ],
   },

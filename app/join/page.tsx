@@ -40,7 +40,9 @@ export default function Join() {
           <div className="faq-answer">
             {item.content.map((block, blockIndex) => block.type === "paragraph"
               ? <p key={blockIndex}>{block.text}</p>
-              : <ul className="faq-requirements" key={blockIndex}>{block.items.map((entry) => <li key={entry}>{entry}</li>)}</ul>)}
+              : <ul className="faq-requirements" key={blockIndex}>
+                {block.items.map(({ label, text }) => <li key={label}><strong>{label}</strong>{text}</li>)}
+              </ul>)}
             {item.link && <a
               href={item.link.href.startsWith("/") ? sitePath(item.link.href) : item.link.href}
               target={item.link.href.startsWith("/") ? undefined : "_blank"}

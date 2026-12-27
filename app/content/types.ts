@@ -129,7 +129,7 @@ export interface FaqItem {
   question: string;
   content: Array<
     | { type: "paragraph"; text: string }
-    | { type: "list"; items: string[] }
+    | { type: "list"; items: Array<{ label: string; text: string }> }
   >;
   link?: {
     label: string;
